@@ -1,0 +1,7 @@
+.root {
+    -fx-background-color: #f6efe4;
+}
+.titulo {
+    -fx-font-size: 28px;
+    -fx-text-fill: #7b1e3a;
+}
