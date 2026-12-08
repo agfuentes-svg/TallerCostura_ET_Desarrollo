@@ -5,6 +5,7 @@ import java.util.List;
 public class Cliente {
     public static final List<String> TIPOS_CLIENTE = List.of("Particular", "Empresa", "Colegio");
 
+    private int id;
     private final String rut;
     private String nombreCompleto;
     private String telefono;
@@ -22,6 +23,14 @@ public class Cliente {
         if (!limpio.matches("\\d{7,8}-[\\dK]")){
             throw new IllegalArgumentException("RUT: Debe tener el formato 12345678-9 (sin puntos ni guión).");
         }return limpio;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getRut() {
