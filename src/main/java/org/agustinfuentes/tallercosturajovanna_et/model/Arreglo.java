@@ -13,8 +13,8 @@ public class Arreglo extends Encargo implements RequierePrueba{
     private int nivelDificultad;
 
     public Arreglo(String numeroOrden, String descripcionPrenda, int cantidadPrendas, int plazoDias,
-                   Cliente cliente, String tipoArreglo, int nivelDificultad) {
-        super(numeroOrden, descripcionPrenda, cantidadPrendas, plazoDias, cliente);
+                    String tipoArreglo, int nivelDificultad) {
+        super(numeroOrden, descripcionPrenda, cantidadPrendas, plazoDias);
         setTipoArreglo(tipoArreglo);
         setNivelDificultad(nivelDificultad);
     }

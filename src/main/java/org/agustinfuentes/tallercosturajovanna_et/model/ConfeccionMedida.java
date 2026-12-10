@@ -11,8 +11,8 @@ public class ConfeccionMedida extends Encargo implements RequierePrueba{
     private String tipoTela;
 
     public ConfeccionMedida(String numeroOrden, String descripcionPrenda, int cantidadPrendas, int plazoDias,
-                            Cliente cliente, int horasEstimadas, String tipoTela) {
-        super(numeroOrden, descripcionPrenda, cantidadPrendas, plazoDias, cliente);
+                             int horasEstimadas, String tipoTela) {
+        super(numeroOrden, descripcionPrenda, cantidadPrendas, plazoDias);
         setHorasEstimadas(horasEstimadas);
         setTipoTela(tipoTela);
     }
@@ -22,7 +22,7 @@ public class ConfeccionMedida extends Encargo implements RequierePrueba{
             case "Algodón" -> 8000;
             case "Lino" -> 12000;
             case "Lana" -> 18000;
-            default -> 25000;           // "Seda": setTipoTela ya garantiza que no hay otra opción
+            default -> 25000;
         };
     }
 
@@ -58,8 +58,7 @@ public class ConfeccionMedida extends Encargo implements RequierePrueba{
 
     public void setTipoTela(String tipoTela) {
         if (tipoTela == null || !TELAS.contains(tipoTela)) {
-            throw new IllegalArgumentException(
-                    "Tipo de tela: debe elegir una de estas opciones: Algodón, Lino, Lana o Seda");
+            throw new IllegalArgumentException("Tipo de tela: debe elegir una de estas opciones: Algodón, Lino, Lana o Seda");
         }
         this.tipoTela = tipoTela;
     }

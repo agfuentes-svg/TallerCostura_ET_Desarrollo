@@ -8,8 +8,8 @@ public class Bordado extends Encargo{
     private int anchoCm;
 
     public Bordado(String numeroOrden, String descripcionPrenda, int cantidadPrendas, int plazoDias,
-                   Cliente cliente, int coloresHilo, int anchoCm) {
-        super(numeroOrden, descripcionPrenda, cantidadPrendas, plazoDias, cliente);
+                   int coloresHilo, int anchoCm) {
+        super(numeroOrden, descripcionPrenda, cantidadPrendas, plazoDias);
         setColoresHilo(coloresHilo);
         setAnchoCm(anchoCm);
     }

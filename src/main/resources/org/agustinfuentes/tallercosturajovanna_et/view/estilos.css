@@ -1,7 +1,154 @@
+/* =========================================================
+   Estilos del Taller de costura Jovanna
+   Tema: fondo crema (lino), granate (hilo) y dorado (costura)
+   ========================================================= */
+
+/* Texto base de las etiquetas */
+.label {
+    -fx-text-fill: #3f2f22;
+}
+
+/* Fondo de toda la ventana (crema) */
 .root {
     -fx-background-color: #f6efe4;
+    -fx-font-size: 13px;
 }
+
+/* Título principal de la ventana */
 .titulo {
-    -fx-font-size: 28px;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
     -fx-text-fill: #7b1e3a;
+}
+
+/* Frase bajo el título */
+.subtitulo-ventana {
+    -fx-font-size: 13px;
+    -fx-text-fill: #8a6d4b;
+}
+
+/* Subtítulo de cada panel ("Datos del arreglo", etc.) */
+.subtitulo {
+    -fx-font-weight: bold;
+    -fx-text-fill: #7b1e3a;
+}
+
+/* Recuadros de datos específicos: borde punteado, como una costura */
+.panel-tipo {
+    -fx-background-color: #fbf6ec;
+    -fx-background-radius: 6;
+    -fx-border-color: #c9a24d;
+    -fx-border-style: dashed;
+    -fx-border-radius: 6;
+}
+
+/* Botones granate */
+.button {
+    -fx-background-color: #7b1e3a;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #5e1630;
+}
+
+.button:pressed {
+    -fx-background-color: #4a1126;
+}
+
+/* Botón secundario (Cancelar): blanco con borde granate */
+.button.boton-secundario {
+    -fx-background-color: white;
+    -fx-text-fill: #7b1e3a;
+    -fx-border-color: #7b1e3a;
+    -fx-border-radius: 6;
+}
+
+.button.boton-secundario:hover {
+    -fx-background-color: #f3e3e8;
+}
+
+/* Botón de acción delicada (Eliminar) */
+.button.boton-peligro {
+    -fx-background-color: #b3402f;
+}
+
+.button.boton-peligro:hover {
+    -fx-background-color: #8c2f22;
+}
+
+/* Campos y selectores: borde arena, dorado al enfocar */
+.text-field, .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #d9c7a8;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #c9a24d;
+}
+
+/* Flecha del ComboBox sin fondo gris */
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+/* Lista desplegable de los ComboBox */
+.combo-box-popup .list-view .list-cell:filled:hover {
+    -fx-background-color: #ead9bd;
+    -fx-text-fill: #3f2f22;
+}
+
+.combo-box-popup .list-view .list-cell:filled:selected {
+    -fx-background-color: #7b1e3a;
+    -fx-text-fill: white;
+}
+
+/* Tabla */
+.table-view {
+    -fx-border-color: #d9c7a8;
+    -fx-control-inner-background: white;
+    -fx-control-inner-background-alt: #fbf6ec;
+}
+
+.table-view .column-header,
+.table-view .column-header-background .filler {
+    -fx-background-color: #ead9bd;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #5e1630;
+    -fx-font-weight: bold;
+}
+
+/* Columnas numéricas alineadas a la derecha */
+.table-cell.col-derecha {
+    -fx-alignment: CENTER-RIGHT;
+}
+
+/* Fila seleccionada en granate */
+.table-row-cell:selected {
+    -fx-background-color: #7b1e3a;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+/* Área de mensajes */
+.mensaje {
+    -fx-font-weight: bold;
+}
+
+.mensaje-ok {
+    -fx-text-fill: #2e6b3a;
+}
+
+.mensaje-error {
+    -fx-text-fill: #b3261e;
 }

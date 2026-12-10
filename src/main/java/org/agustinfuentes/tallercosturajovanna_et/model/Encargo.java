@@ -5,24 +5,31 @@ import java.util.List;
 public abstract class Encargo {
     public static final List<String> ESTADOS = List.of("Ingresado", "En costura", "Listo", "Entregado");
 
+    private int id;
     private final String numeroOrden;
     private String descripcionPrenda;
     private int cantidadPrendas;
     private int plazoDias;
     private String estado = ESTADOS.get(0);
-    private Cliente cliente;
 
-    public Encargo(String numeroOrden, String descripcionPrenda, int cantidadPrendas, int plazoDias, Cliente cliente) {
+    public Encargo(String numeroOrden, String descripcionPrenda, int cantidadPrendas, int plazoDias) {
         this.numeroOrden = numeroOrden;
         setDescripcionPrenda(descripcionPrenda);
         setCantidadPrendas(cantidadPrendas);
         setPlazoDias(plazoDias);
-        setCliente(cliente);
     }
 
     public abstract double calcularPrecio();
 
     public abstract String getTipo();
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
 
     public static String validarNumeroOrden(String numeroOrden){
         String limpio = numeroOrden==null?"":numeroOrden.trim().toUpperCase();
@@ -77,17 +84,6 @@ public abstract class Encargo {
             throw new IllegalArgumentException("Estado: Debe ser Ingresado, En costura, Listo o Entregado");
         }
         this.estado = estado;
-    }
-
-    public Cliente getCliente() {
-        return cliente;
-    }
-
-    public void setCliente(Cliente cliente) {
-        if (cliente == null){
-            throw new IllegalArgumentException("Cliente: debe seleccionar un cliente registrado o registrar uno nuevo.");
-        }
-        this.cliente = cliente;
     }
 
     @Override

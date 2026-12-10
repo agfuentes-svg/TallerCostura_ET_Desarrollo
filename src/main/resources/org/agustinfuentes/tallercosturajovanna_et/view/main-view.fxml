@@ -1,12 +1,184 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 
-<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-           prefWidth="900" prefHeight="550">
-    <Label text="Taller de costura Jovanna" styleClass="titulo"/>
-</StackPane>
+<BorderPane prefHeight="610.0" prefWidth="1180.0"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.agustinfuentes.tallercosturajovanna_et.controller.MainController">
+    <padding>
+        <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
+    </padding>
+
+    <!-- ARRIBA: título -->
+    <top>
+        <HBox alignment="BASELINE_LEFT" spacing="14.0" BorderPane.alignment="CENTER_LEFT">
+            <BorderPane.margin>
+                <Insets bottom="12.0" />
+            </BorderPane.margin>
+            <children>
+                <Label styleClass="titulo" text="Taller de costura Jovanna" />
+                <Label styleClass="subtitulo-ventana" text="Registro y control de encargos" />
+            </children>
+        </HBox>
+    </top>
+
+    <!-- IZQUIERDA: formulario + botones Limpiar, Actualizar y Registrar -->
+    <left>
+        <VBox prefWidth="400.0" spacing="10.0">
+            <BorderPane.margin>
+                <Insets right="20.0" />
+            </BorderPane.margin>
+            <children>
+                <!-- Datos comunes a todos los encargos -->
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label prefWidth="110.0" text="Tipo de encargo:" />
+                        <ComboBox fx:id="cbTipo" onAction="#onCambiarTipo" prefWidth="240.0" promptText="Seleccione..." />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label prefWidth="110.0" text="N° de orden:" />
+                        <TextField fx:id="txtNumeroOrden" prefWidth="120.0" promptText="OT-0001" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label prefWidth="110.0" text="Prenda:" />
+                        <TextField fx:id="txtDescripcion" prefWidth="240.0" promptText="Ej: Ruedo de pantalón" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label prefWidth="110.0" text="Cantidad:" />
+                        <TextField fx:id="txtCantidad" prefWidth="60.0" promptText="1-50" />
+                        <Label text="Plazo (días):" />
+                        <TextField fx:id="txtPlazo" prefWidth="60.0" promptText="1-45" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label prefWidth="110.0" text="Estado:" />
+                        <ComboBox fx:id="cbEstado" prefWidth="160.0" />
+                    </children>
+                </HBox>
+                <!-- CLIENTE (pendiente): aquí irían el ComboBox cbCliente y el botón "Nuevo cliente" -->
+
+                <!-- Datos del arreglo (se deshabilita si el tipo no es Arreglo) -->
+                <VBox fx:id="panelArreglo" spacing="6.0" styleClass="panel-tipo">
+                    <padding>
+                        <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
+                    </padding>
+                    <children>
+                        <Label styleClass="subtitulo" text="Datos del arreglo" />
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <children>
+                                <Label text="Tipo:" />
+                                <ComboBox fx:id="cbTipoArreglo" prefWidth="130.0" promptText="Seleccione..." />
+                                <Label text="Dificultad:" />
+                                <TextField fx:id="txtNivel" prefWidth="50.0" promptText="1-3" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Datos de la confección a medida (se deshabilita si el tipo no es Confección) -->
+                <VBox fx:id="panelConfeccion" spacing="6.0" styleClass="panel-tipo">
+                    <padding>
+                        <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
+                    </padding>
+                    <children>
+                        <Label styleClass="subtitulo" text="Datos de la confección a medida" />
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <children>
+                                <Label text="Horas:" />
+                                <TextField fx:id="txtHoras" prefWidth="50.0" promptText="2-40" />
+                                <Label text="Tela:" />
+                                <ComboBox fx:id="cbTela" prefWidth="120.0" promptText="Seleccione..." />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Datos del bordado (se deshabilita si el tipo no es Bordado) -->
+                <VBox fx:id="panelBordado" spacing="6.0" styleClass="panel-tipo">
+                    <padding>
+                        <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
+                    </padding>
+                    <children>
+                        <Label styleClass="subtitulo" text="Datos del bordado" />
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <children>
+                                <Label text="Colores de hilo:" />
+                                <TextField fx:id="txtColores" prefWidth="50.0" promptText="1-12" />
+                                <Label text="Ancho (cm):" />
+                                <TextField fx:id="txtAncho" prefWidth="50.0" promptText="2-40" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Espaciador: crece y empuja los botones al fondo, a la misma altura que Eliminar -->
+                <Region VBox.vgrow="ALWAYS" />
+
+                <!-- Limpiar: formulario vacío para un registro nuevo | Actualizar: guarda cambios de la fila seleccionada -->
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <children>
+                        <Button mnemonicParsing="false" onAction="#onLimpiar" prefWidth="110.0" styleClass="boton-secundario" text="Limpiar" />
+                        <Button mnemonicParsing="false" onAction="#onActualizar" prefWidth="110.0" text="Actualizar" />
+                        <Button mnemonicParsing="false" onAction="#onRegistrar" prefWidth="110.0" text="Registrar" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </left>
+
+    <!-- CENTRO: buscador + tabla + botón Eliminar -->
+    <center>
+        <VBox spacing="10.0">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="Buscar:" />
+                        <TextField fx:id="txtBuscar" prefWidth="340.0" promptText="Número de orden o prenda..." />
+                    </children>
+                </HBox>
+                <TableView fx:id="tablaEncargos" VBox.vgrow="ALWAYS">
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="colNumero" prefWidth="85.0" text="N° orden" />
+                        <TableColumn fx:id="colTipo" prefWidth="130.0" text="Tipo" />
+                        <TableColumn fx:id="colPrenda" prefWidth="190.0" text="Prenda" />
+                        <TableColumn fx:id="colCantidad" prefWidth="70.0" styleClass="col-derecha" text="Cantidad" />
+                        <TableColumn fx:id="colPlazo" prefWidth="90.0" styleClass="col-derecha" text="Plazo (días)" />
+                        <TableColumn fx:id="colEstado" prefWidth="90.0" text="Estado" />
+                        <TableColumn fx:id="colPruebas" prefWidth="65.0" styleClass="col-derecha" text="Pruebas" />
+                        <TableColumn fx:id="colPrecio" prefWidth="100.0" styleClass="col-derecha" text="Precio" />
+                    </columns>
+                </TableView>
+                <Button mnemonicParsing="false" onAction="#onEliminar" prefWidth="120.0" styleClass="boton-peligro" text="Eliminar" />
+            </children>
+        </VBox>
+    </center>
+
+    <!-- ABAJO: área de mensajes -->
+    <bottom>
+        <Label fx:id="lblMensaje" styleClass="mensaje" wrapText="true" BorderPane.alignment="CENTER_LEFT">
+            <BorderPane.margin>
+                <Insets top="12.0" />
+            </BorderPane.margin>
+        </Label>
+    </bottom>
+</BorderPane>
