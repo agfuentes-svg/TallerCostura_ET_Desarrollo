@@ -13,8 +13,7 @@ public class MySqlArregloDao implements EncargoDao<Arreglo>{
                     " FROM arreglo ORDER BY id";
 
     private static final String SQL_INSERTAR =
-            "INSERT INTO arreglo(numeroOrden, descripcionPrenda, cantidadPrendas, plazoDias, estado,tipoArreglo, " +
-                    "nivelDificultad) VALUES (?, ?, ?, ?, ?, ?)";
+            "INSERT INTO arreglo(numeroOrden, descripcionPrenda, cantidadPrendas, plazoDias, estado,tipoArreglo,nivelDificultad) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
     private static final String SQL_ACTUALIZAR =
             "UPDATE arreglo SET numeroOrden=?, descripcionPrenda=?, cantidadPrendas=?, plazoDias=?, estado=?,tipoArreglo=?, nivelDificultad=?" +
@@ -52,8 +51,9 @@ public class MySqlArregloDao implements EncargoDao<Arreglo>{
             ps.setString(2, arreglo.getDescripcionPrenda());
             ps.setInt(3, arreglo.getCantidadPrendas());
             ps.setInt(4, arreglo.getPlazoDias());
-            ps.setString(5, arreglo.getTipoArreglo());
-            ps.setInt(6, arreglo.getNivelDificultad());
+            ps.setString(5, arreglo.getEstado());
+            ps.setString(6, arreglo.getTipoArreglo());
+            ps.setInt(7, arreglo.getNivelDificultad());
             ps.executeUpdate();
 
             try (ResultSet claves = ps.getGeneratedKeys()){

@@ -26,12 +26,10 @@ import java.util.Locale;
  */
 public class MainController {
 
-    // Tipos de encargo del selector (deben coincidir con getTipo() de cada clase del modelo)
     private static final String ARREGLO = "Arreglo";
     private static final String CONFECCION = "Confección a medida";
     private static final String BORDADO = "Bordado";
 
-    // Formulario: datos comunes (cada nombre = su fx:id en el FXML)
     @FXML private ComboBox<String> cbTipo;
     @FXML private TextField txtNumeroOrden;
     @FXML private TextField txtDescripcion;
@@ -39,7 +37,6 @@ public class MainController {
     @FXML private TextField txtPlazo;
     @FXML private ComboBox<String> cbEstado;
 
-    // Formulario: datos propios de cada tipo
     @FXML private VBox panelArreglo;
     @FXML private ComboBox<String> cbTipoArreglo;
     @FXML private TextField txtNivel;
